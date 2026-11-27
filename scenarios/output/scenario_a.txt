@@ -1,0 +1,121 @@
+>>> LOAD airport_flights.csv
+=== LOAD airport_flights.csv ===
+loaded 1000 flights on 5 runways, rejected 0 rows
+
+>>> STATS
+=== STATS ===
+source          : airport_flights.csv
+flights         : 1000 total | SCHEDULED 1000 | DELAYED 0 | CANCELLED 0
+total delay     : 0 min
+runway R1       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R2       :  200 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R3       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R4       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R5       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+registry hash table:
+  universal hash  : h(k) = ((a*k + b) mod p) mod m
+  p               : 2305843009213693951 (2^61 - 1, prime)
+  a, b            : 741207207231095810, 401507223220105122
+  m (capacity)    : 2048
+  size / tombs    : 1000 / 0
+  load factor     : 0.488 (with tombstones 0.488, max 0.5)
+  resizes         : 7
+  inserts         : 1000, avg probes 1.588
+  collisions      : 337 inserts hit an occupied home slot, 588 extra probes
+  lookups         : 1000, avg probes 1.595
+  longest cluster : 20
+registry/BST consistency: OK
+
+>>> RUNWAY_CLOSURE R1 "2026-11-27 09:00" "2026-11-27 11:00"
+=== RUNWAY_CLOSURE R1 [2026-11-27 09:00, 2026-11-27 11:00) ===
+affected flights on R1: 18
+recovery order (priority, original start, flight_id): BA10079 AA10081 DL10082 WN10084 AS10086 DL10092 UA10093 B610095 AC10080 B610085 BA10089 AC10090 WN10094 F910078 UA10083 NK10087 F910088 AA10091
+
+flight     P  old slot          new slot          status     delay  blocked at 11:00 by
+BA10079    1  09:06-09:11       11:00-11:05       DELAYED      114  -
+AA10081    1  09:20-09:25       -                 CANCELLED      0  BA10079
+DL10082    1  09:27-09:32       -                 CANCELLED      0  BA10079
+WN10084    1  09:41-09:46       -                 CANCELLED      0  BA10079
+AS10086    1  09:55-10:00       -                 CANCELLED      0  BA10079
+DL10092    1  10:37-10:42       -                 CANCELLED      0  BA10079
+UA10093    1  10:44-10:49       -                 CANCELLED      0  BA10079
+B610095    1  10:58-11:03       -                 CANCELLED      0  BA10079
+AC10080    2  09:13-09:18       -                 CANCELLED      0  BA10079
+B610085    2  09:48-09:53       -                 CANCELLED      0  BA10079
+BA10089    2  10:16-10:21       -                 CANCELLED      0  BA10079
+AC10090    2  10:23-10:28       -                 CANCELLED      0  BA10079
+WN10094    2  10:51-10:56       -                 CANCELLED      0  BA10079
+F910078    3  08:59-09:04       -                 CANCELLED      0  BA10079
+UA10083    3  09:34-09:39       -                 CANCELLED      0  BA10079
+NK10087    3  10:02-10:07       -                 CANCELLED      0  BA10079
+F910088    3  10:09-10:14       -                 CANCELLED      0  BA10079
+AA10091    3  10:30-10:35       -                 CANCELLED      0  BA10079
+
+TOTALS: affected=18 delayed=1 cancelled=17 total_delay_minutes=114
+unaffected flights moved: 0; other runways unchanged
+consistency check: OK
+
+>>> LIST_RUNWAY R1 "2026-11-27 08:30" "2026-11-27 13:30"
+=== LIST_RUNWAY R1 start in [2026-11-27 08:30, 2026-11-27 13:30) ===
+WN10074    WN    DEN->ORD  R1   2026-11-27 08:31 - 08:36  P2  SCHEDULED
+B610075    B6    LAX->MIA  R1   2026-11-27 08:38 - 08:43  P1  SCHEDULED
+AS10076    AS    MIA->IAD  R1   2026-11-27 08:45 - 08:50  P1  SCHEDULED
+NK10077    NK    BOS->MIA  R1   2026-11-27 08:52 - 08:57  P2  SCHEDULED
+BA10079    BA    ORD->BOS  R1   2026-11-27 11:00 - 11:05  P1  DELAYED
+AS10096    AS    ORD->DEN  R1   2026-11-27 11:05 - 11:10  P1  SCHEDULED
+NK10097    NK    ATL->CLT  R1   2026-11-27 11:12 - 11:17  P3  SCHEDULED
+F910098    F9    SEA->DEN  R1   2026-11-27 11:19 - 11:24  P1  SCHEDULED
+BA10099    BA    PHX->ORD  R1   2026-11-27 11:26 - 11:31  P1  SCHEDULED
+AC10100    AC    ORD->MIA  R1   2026-11-27 11:33 - 11:38  P2  SCHEDULED
+AA10101    AA    BOS->LAX  R1   2026-11-27 11:40 - 11:45  P1  SCHEDULED
+DL10102    DL    SEA->DFW  R1   2026-11-27 11:47 - 11:52  P1  SCHEDULED
+UA10103    UA    LAX->CLT  R1   2026-11-27 11:54 - 11:59  P3  SCHEDULED
+WN10104    WN    DFW->LAS  R1   2026-11-27 12:01 - 12:06  P2  SCHEDULED
+B610105    B6    SFO->ORD  R1   2026-11-27 12:08 - 12:13  P2  SCHEDULED
+AS10106    AS    LAS->DEN  R1   2026-11-27 12:15 - 12:20  P2  SCHEDULED
+NK10107    NK    ATL->BOS  R1   2026-11-27 12:22 - 12:27  P3  SCHEDULED
+F910108    F9    DEN->LAX  R1   2026-11-27 12:29 - 12:34  P1  SCHEDULED
+BA10109    BA    LAS->ATL  R1   2026-11-27 12:36 - 12:41  P2  SCHEDULED
+AC10110    AC    SFO->SEA  R1   2026-11-27 12:43 - 12:48  P3  SCHEDULED
+AA10111    AA    LAS->PHX  R1   2026-11-27 12:50 - 12:55  P3  SCHEDULED
+DL10112    DL    ORD->SEA  R1   2026-11-27 12:57 - 13:02  P2  SCHEDULED
+UA10113    UA    IAD->LAX  R1   2026-11-27 13:04 - 13:09  P2  SCHEDULED
+WN10114    WN    LAX->DFW  R1   2026-11-27 13:11 - 13:16  P1  SCHEDULED
+B610115    B6    MIA->CLT  R1   2026-11-27 13:18 - 13:23  P2  SCHEDULED
+AS10116    AS    DEN->ATL  R1   2026-11-27 13:25 - 13:30  P1  SCHEDULED
+26 active flight(s); BST size 183, height 16
+
+>>> STATS
+=== STATS ===
+source          : airport_flights.csv
+flights         : 1000 total | SCHEDULED 982 | DELAYED 1 | CANCELLED 17
+total delay     : 114 min
+runway R1       :  183 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R2       :  200 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R3       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R4       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R5       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+registry hash table:
+  universal hash  : h(k) = ((a*k + b) mod p) mod m
+  p               : 2305843009213693951 (2^61 - 1, prime)
+  a, b            : 741207207231095810, 401507223220105122
+  m (capacity)    : 2048
+  size / tombs    : 1000 / 0
+  load factor     : 0.488 (with tombstones 0.488, max 0.5)
+  resizes         : 7
+  inserts         : 1000, avg probes 1.588
+  collisions      : 337 inserts hit an occupied home slot, 588 extra probes
+  lookups         : 2983, avg probes 1.408
+  longest cluster : 20
+registry/BST consistency: OK
+
+>>> ANALYZE DISRUPTION
+=== ANALYZE DISRUPTION (divide-and-conquer maximum subarray) ===
+buckets: 288 x 5 min from 2026-11-27 00:00; non-zero buckets: 18; total load 18
+maximum range: buckets [107, 131] = [2026-11-27 08:55, 2026-11-27 11:00)
+total disruption load: 18 flights
+loads in range: 1 0 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1
+O(n^2) reference: (18, 107, 131) -> MATCH
+time: divide-and-conquer 0.280 ms, brute force 4.009 ms
+recurrence T(n) = 2T(n/2) + O(n) -> O(n log n); ties: shortest range, then earliest start
+

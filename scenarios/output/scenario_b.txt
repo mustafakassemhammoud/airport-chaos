@@ -1,0 +1,105 @@
+>>> LOAD airport_flights.csv
+=== LOAD airport_flights.csv ===
+loaded 1000 flights on 5 runways, rejected 0 rows
+
+>>> STATS
+=== STATS ===
+source          : airport_flights.csv
+flights         : 1000 total | SCHEDULED 1000 | DELAYED 0 | CANCELLED 0
+total delay     : 0 min
+runway R1       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R2       :  200 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R3       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R4       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R5       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+registry hash table:
+  universal hash  : h(k) = ((a*k + b) mod p) mod m
+  p               : 2305843009213693951 (2^61 - 1, prime)
+  a, b            : 741207207231095810, 401507223220105122
+  m (capacity)    : 2048
+  size / tombs    : 1000 / 0
+  load factor     : 0.488 (with tombstones 0.488, max 0.5)
+  resizes         : 7
+  inserts         : 1000, avg probes 1.588
+  collisions      : 337 inserts hit an occupied home slot, 588 extra probes
+  lookups         : 1000, avg probes 1.595
+  longest cluster : 20
+registry/BST consistency: OK
+
+>>> CHECK_CONFLICT R1 "2026-11-27 09:00" "2026-11-27 09:05"
+=== CHECK_CONFLICT R1 [2026-11-27 09:00, 2026-11-27 09:05) ===
+CONFLICT with 1 flight(s): F910078 [08:59-09:04)
+earliest later conflict-free slot: [2026-11-27 23:20, 23:25)
+
+>>> EMERGENCY_INSERT EM90001 EM JFK BOS R1 "2026-11-27 09:00" "2026-11-27 09:05" 1 ACCEPT
+=== EMERGENCY_INSERT EM90001 R1 [2026-11-27 09:00, 09:05) ===
+requested slot CONFLICTS with: F910078 [08:59-09:04)
+earliest feasible later slot: [2026-11-27 23:20, 23:25) (+860 min); existing flights are not moved
+inserted at suggested slot: EM90001    EM    JFK->BOS  R1   2026-11-27 23:20 - 23:25  P1  SCHEDULED
+consistency check: OK
+
+>>> FIND EM90001
+=== FIND EM90001 ===
+flight_id      : EM90001
+airline        : EM
+route          : JFK -> BOS
+runway         : R1
+current slot   : 2026-11-27 23:20 - 2026-11-27 23:25
+original slot  : 2026-11-27 23:20 - 2026-11-27 23:25 on R1
+duration       : 5 min
+priority       : 1
+status         : SCHEDULED
+hash lookup    : home slot 410, 17 probe(s)
+previous on R1: AC10200    AC    LAX->SFO  R1   2026-11-27 23:13 - 23:18  P3  SCHEDULED
+next on R1    : none
+
+>>> LIST_RUNWAY R1 "2026-11-27 08:30" "2026-11-27 11:00"
+=== LIST_RUNWAY R1 start in [2026-11-27 08:30, 2026-11-27 11:00) ===
+WN10074    WN    DEN->ORD  R1   2026-11-27 08:31 - 08:36  P2  SCHEDULED
+B610075    B6    LAX->MIA  R1   2026-11-27 08:38 - 08:43  P1  SCHEDULED
+AS10076    AS    MIA->IAD  R1   2026-11-27 08:45 - 08:50  P1  SCHEDULED
+NK10077    NK    BOS->MIA  R1   2026-11-27 08:52 - 08:57  P2  SCHEDULED
+F910078    F9    MIA->PHX  R1   2026-11-27 08:59 - 09:04  P3  SCHEDULED
+BA10079    BA    ORD->BOS  R1   2026-11-27 09:06 - 09:11  P1  SCHEDULED
+AC10080    AC    SEA->DEN  R1   2026-11-27 09:13 - 09:18  P2  SCHEDULED
+AA10081    AA    SEA->DEN  R1   2026-11-27 09:20 - 09:25  P1  SCHEDULED
+DL10082    DL    PHX->LAS  R1   2026-11-27 09:27 - 09:32  P1  SCHEDULED
+UA10083    UA    SEA->IAD  R1   2026-11-27 09:34 - 09:39  P3  SCHEDULED
+WN10084    WN    DEN->SEA  R1   2026-11-27 09:41 - 09:46  P1  SCHEDULED
+B610085    B6    ORD->DEN  R1   2026-11-27 09:48 - 09:53  P2  SCHEDULED
+AS10086    AS    DFW->CLT  R1   2026-11-27 09:55 - 10:00  P1  SCHEDULED
+NK10087    NK    JFK->ATL  R1   2026-11-27 10:02 - 10:07  P3  SCHEDULED
+F910088    F9    BOS->PHX  R1   2026-11-27 10:09 - 10:14  P3  SCHEDULED
+BA10089    BA    LAS->IAD  R1   2026-11-27 10:16 - 10:21  P2  SCHEDULED
+AC10090    AC    LAX->MIA  R1   2026-11-27 10:23 - 10:28  P2  SCHEDULED
+AA10091    AA    PHX->LAX  R1   2026-11-27 10:30 - 10:35  P3  SCHEDULED
+DL10092    DL    BOS->DFW  R1   2026-11-27 10:37 - 10:42  P1  SCHEDULED
+UA10093    UA    BOS->ORD  R1   2026-11-27 10:44 - 10:49  P1  SCHEDULED
+WN10094    WN    SFO->PHX  R1   2026-11-27 10:51 - 10:56  P2  SCHEDULED
+B610095    B6    JFK->LAX  R1   2026-11-27 10:58 - 11:03  P1  SCHEDULED
+22 active flight(s); BST size 201, height 16
+
+>>> STATS
+=== STATS ===
+source          : airport_flights.csv
+flights         : 1001 total | SCHEDULED 1001 | DELAYED 0 | CANCELLED 0
+total delay     : 0 min
+runway R1       :  201 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:25
+runway R2       :  200 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R3       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R4       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R5       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+registry hash table:
+  universal hash  : h(k) = ((a*k + b) mod p) mod m
+  p               : 2305843009213693951 (2^61 - 1, prime)
+  a, b            : 741207207231095810, 401507223220105122
+  m (capacity)    : 2048
+  size / tombs    : 1001 / 0
+  load factor     : 0.489 (with tombstones 0.489, max 0.5)
+  resizes         : 7
+  inserts         : 1001, avg probes 1.603
+  collisions      : 338 inserts hit an occupied home slot, 604 extra probes
+  lookups         : 3003, avg probes 1.425
+  longest cluster : 21
+registry/BST consistency: OK
+

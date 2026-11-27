@@ -1,0 +1,116 @@
+>>> LOAD airport_flights.csv
+=== LOAD airport_flights.csv ===
+loaded 1000 flights on 5 runways, rejected 0 rows
+
+>>> STATS
+=== STATS ===
+source          : airport_flights.csv
+flights         : 1000 total | SCHEDULED 1000 | DELAYED 0 | CANCELLED 0
+total delay     : 0 min
+runway R1       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R2       :  200 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R3       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R4       :  200 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R5       :  200 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+registry hash table:
+  universal hash  : h(k) = ((a*k + b) mod p) mod m
+  p               : 2305843009213693951 (2^61 - 1, prime)
+  a, b            : 741207207231095810, 401507223220105122
+  m (capacity)    : 2048
+  size / tombs    : 1000 / 0
+  load factor     : 0.488 (with tombstones 0.488, max 0.5)
+  resizes         : 7
+  inserts         : 1000, avg probes 1.588
+  collisions      : 337 inserts hit an occupied home slot, 588 extra probes
+  lookups         : 1000, avg probes 1.595
+  longest cluster : 20
+registry/BST consistency: OK
+
+>>> MASS_CANCEL "2026-11-27 14:00" "2026-11-27 15:00"
+=== MASS_CANCEL start in [2026-11-27 14:00, 2026-11-27 15:00) ===
+flight     runway slot         old status -> new status
+AA10121    R1     14:00-14:05  SCHEDULED  -> CANCELLED
+DL10122    R1     14:07-14:12  SCHEDULED  -> CANCELLED
+UA10123    R1     14:14-14:19  SCHEDULED  -> CANCELLED
+WN10124    R1     14:21-14:26  SCHEDULED  -> CANCELLED
+B610125    R1     14:28-14:33  SCHEDULED  -> CANCELLED
+AS10126    R1     14:35-14:40  SCHEDULED  -> CANCELLED
+NK10127    R1     14:42-14:47  SCHEDULED  -> CANCELLED
+F910128    R1     14:49-14:54  SCHEDULED  -> CANCELLED
+BA10129    R1     14:56-15:01  SCHEDULED  -> CANCELLED
+AA10321    R2     14:00-14:05  SCHEDULED  -> CANCELLED
+DL10322    R2     14:07-14:12  SCHEDULED  -> CANCELLED
+UA10323    R2     14:14-14:19  SCHEDULED  -> CANCELLED
+WN10324    R2     14:21-14:26  SCHEDULED  -> CANCELLED
+B610325    R2     14:28-14:33  SCHEDULED  -> CANCELLED
+AS10326    R2     14:35-14:40  SCHEDULED  -> CANCELLED
+NK10327    R2     14:42-14:47  SCHEDULED  -> CANCELLED
+F910328    R2     14:49-14:54  SCHEDULED  -> CANCELLED
+BA10329    R2     14:56-15:01  SCHEDULED  -> CANCELLED
+AA10521    R3     14:00-14:05  SCHEDULED  -> CANCELLED
+DL10522    R3     14:07-14:12  SCHEDULED  -> CANCELLED
+UA10523    R3     14:14-14:19  SCHEDULED  -> CANCELLED
+WN10524    R3     14:21-14:26  SCHEDULED  -> CANCELLED
+B610525    R3     14:28-14:33  SCHEDULED  -> CANCELLED
+AS10526    R3     14:35-14:40  SCHEDULED  -> CANCELLED
+NK10527    R3     14:42-14:47  SCHEDULED  -> CANCELLED
+F910528    R3     14:49-14:54  SCHEDULED  -> CANCELLED
+BA10529    R3     14:56-15:01  SCHEDULED  -> CANCELLED
+AA10721    R4     14:00-14:05  SCHEDULED  -> CANCELLED
+DL10722    R4     14:07-14:12  SCHEDULED  -> CANCELLED
+UA10723    R4     14:14-14:19  SCHEDULED  -> CANCELLED
+WN10724    R4     14:21-14:26  SCHEDULED  -> CANCELLED
+B610725    R4     14:28-14:33  SCHEDULED  -> CANCELLED
+AS10726    R4     14:35-14:40  SCHEDULED  -> CANCELLED
+NK10727    R4     14:42-14:47  SCHEDULED  -> CANCELLED
+F910728    R4     14:49-14:54  SCHEDULED  -> CANCELLED
+BA10729    R4     14:56-15:01  SCHEDULED  -> CANCELLED
+AA10921    R5     14:00-14:05  SCHEDULED  -> CANCELLED
+DL10922    R5     14:07-14:12  SCHEDULED  -> CANCELLED
+UA10923    R5     14:14-14:19  SCHEDULED  -> CANCELLED
+WN10924    R5     14:21-14:26  SCHEDULED  -> CANCELLED
+B610925    R5     14:28-14:33  SCHEDULED  -> CANCELLED
+AS10926    R5     14:35-14:40  SCHEDULED  -> CANCELLED
+NK10927    R5     14:42-14:47  SCHEDULED  -> CANCELLED
+F910928    R5     14:49-14:54  SCHEDULED  -> CANCELLED
+BA10929    R5     14:56-15:01  SCHEDULED  -> CANCELLED
+
+TOTALS: affected=45 delayed=0 cancelled=45 total_delay_minutes=0
+per runway: R1=9 R2=9 R3=9 R4=9 R5=9
+cancelled records remain in the registry; removed from active BSTs
+consistency check: OK
+
+>>> STATS
+=== STATS ===
+source          : airport_flights.csv
+flights         : 1000 total | SCHEDULED 955 | DELAYED 0 | CANCELLED 45
+total delay     : 0 min
+runway R1       :  191 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R2       :  191 active, BST height   15, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R3       :  191 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R4       :  191 active, BST height   16, 2026-11-27 00:00 .. 2026-11-27 23:18
+runway R5       :  191 active, BST height   14, 2026-11-27 00:00 .. 2026-11-27 23:18
+registry hash table:
+  universal hash  : h(k) = ((a*k + b) mod p) mod m
+  p               : 2305843009213693951 (2^61 - 1, prime)
+  a, b            : 741207207231095810, 401507223220105122
+  m (capacity)    : 2048
+  size / tombs    : 1000 / 0
+  load factor     : 0.488 (with tombstones 0.488, max 0.5)
+  resizes         : 7
+  inserts         : 1000, avg probes 1.588
+  collisions      : 337 inserts hit an occupied home slot, 588 extra probes
+  lookups         : 2955, avg probes 1.412
+  longest cluster : 20
+registry/BST consistency: OK
+
+>>> ANALYZE DISRUPTION
+=== ANALYZE DISRUPTION (divide-and-conquer maximum subarray) ===
+buckets: 288 x 5 min from 2026-11-27 00:00; non-zero buckets: 9; total load 45
+maximum range: buckets [168, 179] = [2026-11-27 14:00, 2026-11-27 15:00)
+total disruption load: 45 flights
+loads in range: 5 5 5 0 5 5 0 5 5 5 0 5
+O(n^2) reference: (45, 168, 179) -> MATCH
+time: divide-and-conquer 0.297 ms, brute force 4.223 ms
+recurrence T(n) = 2T(n/2) + O(n) -> O(n log n); ties: shortest range, then earliest start
+
